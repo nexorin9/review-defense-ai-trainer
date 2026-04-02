@@ -1,0 +1,114 @@
+{
+  "description": "评审问答难度分级系统 - 将问答分为基础、应用、分析三个难度级别",
+  "levels": {
+    "基础": {
+      "name": "基础（了解级）",
+      "code": "basic",
+      "description": "考察对基本概念、制度名称、流程步骤的了解程度",
+      "characteristics": [
+        "直接提问制度名称或定义",
+        "询问流程的先后顺序",
+        "考察对标准、规范的记忆",
+        "回答只需列出要点，不需要详细展开"
+      ],
+      "evaluation_criteria": {
+        "response_length": "简短，3-5句话",
+        "detail_level": "只要求说出关键要素",
+        "举例要求": "不需要举例，或只要求举一个简单例子"
+      },
+      "example_questions": [
+        "科室有哪些医疗质量管理制度？",
+        "危急值包括哪些项目？",
+        "手卫生的五个时刻是什么？"
+      ],
+      "score_range": {
+        "min": 1,
+        "max": 4
+      }
+    },
+    "应用": {
+      "name": "应用（理解级）",
+      "code": "applied",
+      "description": "考察对制度的理解程度和应用能力，能够结合实际情况说明执行情况",
+      "characteristics": [
+        "要求说明如何执行/落实",
+        "要求举例说明具体做法",
+        "考察对流程细节的掌握",
+        "需要结合本科室实际情况回答"
+      ],
+      "evaluation_criteria": {
+        "response_length": "中等，6-10句话",
+        "detail_level": "需要说明具体做法和流程",
+        "举例要求": "需要举1-2个具体例子"
+      },
+      "example_questions": [
+        "科室危急值报告制度是如何执行的？请举例说明。",
+        "查一下手术安全核查制度是如何执行的？请演示Time-out流程。",
+        "科室在保障患者安全方面做了哪些工作？"
+      ],
+      "score_range": {
+        "min": 4,
+        "max": 7
+      }
+    },
+    "分析": {
+      "name": "分析（分析级）",
+      "code": "analysis",
+      "description": "考察对制度的深度理解，能够分析问题原因、提出改进措施",
+      "characteristics": [
+        "要求分析问题原因",
+        "要求说明整改措施",
+        "要求进行对比分析",
+        "需要有一定的管理视角和思考深度"
+      ],
+      "evaluation_criteria": {
+        "response_length": "详细，10句以上",
+        "detail_level": "需要深入分析，有数据支撑",
+        "举例要求": "需要举2个以上具体例子，并进行分析"
+      },
+      "example_questions": [
+        "科室在DRG/DIP付费改革中做了哪些应对措施？",
+        "科室医疗质量持续改进（CQI）工作是如何开展的？",
+        "危急值漏报或处置不及时如何处理？"
+      ],
+      "score_range": {
+        "min": 7,
+        "max": 10
+      }
+    }
+  },
+  "question_types": {
+    "事实型": {
+      "description": "询问制度、定义、流程等客观事实",
+      "difficulty_default": "基础",
+      "follow_up_prompt": "能否举个具体例子？"
+    },
+    "解释型": {
+      "description": "要求说明原因、解释机制",
+      "difficulty_default": "应用",
+      "follow_up_prompt": "能详细说明一下具体是怎么做的吗？"
+    },
+    "分析型": {
+      "description": "要求分析原因、提出方案、对比评价",
+      "difficulty_default": "分析",
+      "follow_up_prompt": "能深入分析一下原因吗？有什么改进建议？"
+    },
+    "方案型": {
+      "description": "要求提出解决方案、制定计划",
+      "difficulty_default": "分析",
+      "follow_up_prompt": "如果遇到困难你会怎么处理？"
+    }
+  },
+  "difficulty_transitions": {
+    "from_basic_to_applied": "回答正确后追问：请举例说明你们科室是怎么执行的？",
+    "from_applied_to_analysis": "回答较好后追问：您认为还有哪些可以改进的地方？",
+    "from_basic_to_analysis": "通常不直接跳级，除非回答特别出色"
+  },
+  "scoring_guidelines": {
+    "1_2": "完全不了解或回答错误，可能产生安全风险",
+    "3_4": "了解基本概念，但理解不深入或无法结合实际",
+    "5_6": "理解基本概念，能说明执行情况，但举例不够具体",
+    "7_8": "理解深入，能结合实际举例，分析较到位",
+    "9_10": "理解深刻，举例生动具体，有独到见解和管理视角"
+  }
+}

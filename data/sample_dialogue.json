@@ -1,0 +1,183 @@
+{
+  "description": "示例对话数据 - 展示3轮完整的评审问答对话，用于演示系统功能和培训场景",
+  "version": "1.0",
+  "scenarios": [
+    {
+      "scenario_id": "sample_001",
+      "scenario_type": "等级评审",
+      "role": "科主任",
+      "difficulty": "应用",
+      "total_rounds": 3,
+      "session_info": {
+        "date": "2024-03-15",
+        "duration_minutes": 15,
+        "overall_score": 7.5
+      },
+      "dialogue_rounds": [
+        {
+          "round": 1,
+          "question_id": "gr_002",
+          "reviewer_question": "科室有哪些医疗质量管理制度？是如何落实的？",
+          "user_answer": "我科建立了完善的医疗质量管理制度体系，主要包括：1）科室质量管理小组，每月召开质量分析会；2）病历书写规范制度，由主治医师负责病历质控；3）危急值报告制度，确保危急值10分钟内处置；4）会诊制度，疑难病例48小时内组织多学科会诊；5）科室绩效考评制度，将质量指标与绩效挂钩。各项制度均有记录本留痕。",
+          "evaluation": {
+            "completeness": 8,
+            "accuracy": 7,
+            "organization": 8,
+            "professionalism": 7,
+            "total_score": 7.5,
+            "comment": "回答较为完整，涵盖了主要的管理制度，且说明了落实措施。但在危急值处置时间方面描述不够准确（应为10分钟内处置），建议进一步熟悉具体指标数值。"
+          },
+          "followup_question": "您提到危急值10分钟内处置，请问具体包括哪些危急值项目？处置流程是怎样的？"
+        },
+        {
+          "round": 2,
+          "question_id": "gr_002_followup",
+          "reviewer_question": "您提到危急值10分钟内处置，请问具体包括哪些危急值项目？处置流程是怎样的？",
+          "user_answer": "危急值项目主要包括：1）检验类：血钾≥6.5mmol/L或≤2.5mmol/L、血糖≥22.2mmol/L或≤2.8mmol/L、血钠≥160mmol/L或≤120mmol/L、血钙≥3.5mmol/L或≤1.5mmol/L、血红蛋白＜50g/L、血小板＜50×10^9/L、凝血酶原时间＞30秒等；2）影像类：气胸、肺栓塞、主动脉夹层、张力性气胸等。处置流程：检验科发现危急值后立即电话通知护理站，护士5分钟内通知主管医师，医师10分钟内完成处置并在病历记录。",
+          "evaluation": {
+            "completeness": 8,
+            "accuracy": 8,
+            "organization": 9,
+            "professionalism": 8,
+            "total_score": 8.25,
+            "comment": "回答专业准确，危急值项目和处置流程描述清晰，体现扎实的制度掌握功底。"
+          },
+          "followup_question": "很好！请问在执行危急值报告制度过程中，有没有遇到过问题？你们是如何改进的？"
+        },
+        {
+          "round": 3,
+          "question_id": "gr_002_followup2",
+          "reviewer_question": "很好！请问在执行危急值报告制度过程中，有没有遇到过问题？你们是如何改进的？",
+          "user_answer": "执行过程中确实遇到过问题：1）早期曾出现医师接电话后未及时处置的情况；2）夜间值班人手紧张时处置时效难以保证。针对这些问题我们采取了以下改进措施：1）制定了危急值处置记录表，要求医师处置后必须签名确认并记录具体处置时间；2）将危急值处置及时率纳入科室绩效考评；3）夜间值班实行双班制，确保10分钟内处置。通过这些措施，我科危急值处置及时率从85%提升至98%以上。",
+          "evaluation": {
+            "completeness": 9,
+            "accuracy": 9,
+            "organization": 8,
+            "professionalism": 9,
+            "total_score": 8.75,
+            "comment": "回答非常出色！不仅能发现问题还能提出具体的改进措施，体现了持续改进的管理思维。数据支撑有力。"
+          },
+          "followup_question": null
+        }
+      ]
+    },
+    {
+      "scenario_id": "sample_002",
+      "scenario_type": "飞检",
+      "role": "护士长",
+      "difficulty": "应用",
+      "total_rounds": 3,
+      "session_info": {
+        "date": "2024-03-16",
+        "duration_minutes": 12,
+        "overall_score": 6.8
+      },
+      "dialogue_rounds": [
+        {
+          "round": 1,
+          "question_id": "ns_001",
+          "reviewer_question": "护理分级是如何执行的？特级护理和一级护理有什么区别？",
+          "user_answer": "护理分级根据患者病情和自理能力确定，根据医嘱和评估结果确定分级。特级护理是针对危重、大手术后患者，提供24小时监护；一级护理是针对病情重、大部分生活不能自理的患者。",
+          "evaluation": {
+            "completeness": 6,
+            "accuracy": 7,
+            "organization": 6,
+            "professionalism": 7,
+            "total_score": 6.5,
+            "comment": "回答基本正确，但内容不够全面。缺少二级、三级护理的说明，也没有提到评估工具和翻身频次等具体措施。建议补充完整。"
+          },
+          "followup_question": "除了特级和一级，二级、三级护理的适用对象是什么？每天翻身几次？"
+        },
+        {
+          "round": 2,
+          "question_id": "ns_001_followup",
+          "reviewer_question": "除了特级和一级，二级、三级护理的适用对象是什么？每天翻身几次？",
+          "user_answer": "二级护理适用于病情稳定、大部分生活能自理的患者；三级护理适用于生活能自理的患者。对于压疮高风险患者，我们每2小时翻身一次，使用气垫床减压，保持皮肤清洁干燥。",
+          "evaluation": {
+            "completeness": 7,
+            "accuracy": 7,
+            "organization": 7,
+            "professionalism": 7,
+            "total_score": 7.0,
+            "comment": "补充了二三级护理的内容，压疮预防措施也基本正确。但没有说明翻身频率的评估依据（Braden量表评分），也缺少营养支持等综合措施。"
+          },
+          "followup_question": "您提到压疮高风险患者2小时翻身一次，请问如何识别高风险患者？有什么评估工具？"
+        },
+        {
+          "round": 3,
+          "question_id": "ns_001_followup2",
+          "reviewer_question": "您提到压疮高风险患者2小时翻身一次，请问如何识别高风险患者？有什么评估工具？",
+          "user_answer": "我们使用Braden量表进行评估，评分≤18分为高风险，13-18分为中风险，>18分为低风险。评估在患者入院24小时内完成，高风险患者列入重点交班，每班评估皮肤情况。",
+          "evaluation": {
+            "completeness": 7,
+            "accuracy": 8,
+            "organization": 7,
+            "professionalism": 8,
+            "total_score": 7.5,
+            "comment": "正确提到Braden量表，评分标准准确。但遗漏了翻身频率与Braden评分的对应关系（如≤9分每1小时翻身，10-12分每2小时翻身）。"
+          },
+          "followup_question": null
+        }
+      ]
+    },
+    {
+      "scenario_id": "sample_003",
+      "scenario_type": "等级评审",
+      "role": "医务科主任",
+      "difficulty": "分析",
+      "total_rounds": 3,
+      "session_info": {
+        "date": "2024-03-17",
+        "duration_minutes": 18,
+        "overall_score": 8.2
+      },
+      "dialogue_rounds": [
+        {
+          "round": 1,
+          "question_id": "ma_001",
+          "reviewer_question": "医务科如何开展医疗质量持续改进（CQI）工作？请结合具体项目说明。",
+          "user_answer": "医务科CQI工作采用PDCA循环模式：1）成立院级质量控制小组，医务科主任任组长；2）每月召开质量分析会，分析质量指标数据；3）针对问题运用PDCA工具进行改进，如'提高危急值及时处置率'项目；4）将改进措施落实到制度流程中；5）追踪评价改进效果。近两年完成质量改进项目15个，发表相关论文8篇。",
+          "evaluation": {
+            "completeness": 8,
+            "accuracy": 8,
+            "organization": 9,
+            "professionalism": 8,
+            "total_score": 8.25,
+            "comment": "回答框架清晰，PDCA循环描述准确，提供了具体数据和成果。体现了医务科对CQI工作的系统化管理。"
+          },
+          "followup_question": "您提到'提高危急值及时处置率'项目，能否详细介绍一下这个项目的改进过程和效果？"
+        },
+        {
+          "round": 2,
+          "question_id": "ma_001_followup",
+          "reviewer_question": "您提到'提高危急值及时处置率'项目，能否详细介绍一下这个项目的改进过程和效果？",
+          "user_answer": "该项目始于2022年，当时我院危急值处置及时率仅78%，低于同级医院平均水平。改进过程：1）数据收集阶段（2周）：分析1年内的危急值处置记录，找出超时原因；2）原因分析：主要问题是夜间值班人手不足、医师在手术室无法及时接听电话、护士通知链条断裂；3）制定对策：实行值班双班制、配备专用应急电话、建立短信提醒平台；4）实施3个月后数据对比；5）将有效对策纳入制度。改进后及时率提升至96%。",
+          "evaluation": {
+            "completeness": 9,
+            "accuracy": 9,
+            "organization": 9,
+            "professionalism": 9,
+            "total_score": 9.0,
+            "comment": "非常出色的回答！完整展示了PDCA各阶段，数据支撑有力，问题分析和对策制定具有针对性。这是典型的质量改进案例。 "
+          },
+          "followup_question": "在CQI工作中，如何调动临床科室的积极性？有哪些激励机制？"
+        },
+        {
+          "round": 3,
+          "question_id": "ma_001_followup2",
+          "reviewer_question": "在CQI工作中，如何调动临床科室的积极性？有哪些激励机制？",
+          "user_answer": "我们建立了以下激励机制：1）物质激励：将质量改进成果与科室绩效挂钩，完成项目给予专项奖励；2）荣誉激励：优秀项目在院内质量大会上展示，颁发获奖证书；3）发展激励：优先安排项目团队成员外出学习培训；4）展示激励：在院报、官微宣传优秀案例。但也存在一些问题，如部分科室重临床轻管理，参与积极性不高，这是我们持续改进的方向。",
+          "evaluation": {
+            "completeness": 8,
+            "accuracy": 8,
+            "organization": 8,
+            "professionalism": 9,
+            "total_score": 8.25,
+            "comment": "激励机制描述较为全面，物质、荣誉、发展、展示多维度都有涉及。难能可贵的是最后能客观分析存在的问题，体现了实事求是的态度。"
+          },
+          "followup_question": null
+        }
+      ]
+    }
+  ]
+}

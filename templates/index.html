@@ -1,0 +1,1234 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>评审答辩AI陪练系统</title>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1d4ed8;
+            --secondary: #64748b;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --bg: #f8fafc;
+            --card: #ffffff;
+            --border: #e2e8f0;
+            --text: #1e293b;
+            --text-secondary: #64748b;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Header */
+        .header {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: white;
+            padding: 24px;
+            border-radius: 12px;
+            margin-bottom: 24px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 1.75rem;
+            margin-bottom: 8px;
+        }
+
+        .header p {
+            opacity: 0.9;
+            font-size: 0.95rem;
+        }
+
+        /* Card */
+        .card {
+            background: var(--card);
+            border-radius: 12px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            padding: 24px;
+            margin-bottom: 20px;
+        }
+
+        .card-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 16px;
+            color: var(--text);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .card-title::before {
+            content: '';
+            width: 4px;
+            height: 20px;
+            background: var(--primary);
+            border-radius: 2px;
+        }
+
+        /* Progress Bar */
+        .progress-section {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            padding: 16px;
+            background: var(--bg);
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+
+        .progress-item {
+            flex: 1;
+            text-align: center;
+        }
+
+        .progress-label {
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+            margin-bottom: 4px;
+        }
+
+        .progress-value {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .progress-bar {
+            height: 8px;
+            background: var(--border);
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary), var(--success));
+            border-radius: 4px;
+            transition: width 0.3s ease;
+        }
+
+        /* Scenario Selector */
+        .scenario-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .scenario-btn {
+            padding: 16px;
+            border: 2px solid var(--border);
+            border-radius: 8px;
+            background: var(--card);
+            cursor: pointer;
+            transition: all 0.2s;
+            text-align: left;
+        }
+
+        .scenario-btn:hover {
+            border-color: var(--primary);
+            background: #eff6ff;
+        }
+
+        .scenario-btn.active {
+            border-color: var(--primary);
+            background: #eff6ff;
+        }
+
+        .scenario-btn .scenario-name {
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .scenario-btn .scenario-desc {
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+        }
+
+        /* Difficulty Selector */
+        .difficulty-selector {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .difficulty-btn {
+            flex: 1;
+            padding: 12px;
+            border: 2px solid var(--border);
+            border-radius: 8px;
+            background: var(--card);
+            cursor: pointer;
+            transition: all 0.2s;
+            text-align: center;
+        }
+
+        .difficulty-btn:hover {
+            border-color: var(--primary);
+        }
+
+        .difficulty-btn.active {
+            border-color: var(--primary);
+            background: #eff6ff;
+        }
+
+        .difficulty-btn .diff-name {
+            font-weight: 600;
+        }
+
+        .difficulty-btn .diff-level {
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+        }
+
+        /* Role Selector */
+        .role-selector {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .role-btn {
+            padding: 12px;
+            border: 2px solid var(--border);
+            border-radius: 8px;
+            background: var(--card);
+            cursor: pointer;
+            transition: all 0.2s;
+            text-align: center;
+            font-size: 0.95rem;
+        }
+
+        .role-btn:hover {
+            border-color: var(--primary);
+        }
+
+        .role-btn.active {
+            border-color: var(--primary);
+            background: #eff6ff;
+        }
+
+        /* Start Button */
+        .start-btn {
+            width: 100%;
+            padding: 16px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .start-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
+        }
+
+        .start-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        /* Dialogue Section */
+        .dialogue-section {
+            display: none;
+        }
+
+        .dialogue-section.active {
+            display: block;
+        }
+
+        .dialogue-container {
+            max-height: 400px;
+            overflow-y: auto;
+            padding: 16px;
+            background: var(--bg);
+            border-radius: 8px;
+            margin-bottom: 16px;
+        }
+
+        .dialogue-item {
+            margin-bottom: 16px;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .dialogue-question {
+            background: #eff6ff;
+            border-left: 4px solid var(--primary);
+            padding: 12px 16px;
+            border-radius: 0 8px 8px 0;
+            margin-bottom: 8px;
+        }
+
+        .dialogue-question .label {
+            font-size: 0.75rem;
+            color: var(--primary);
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .dialogue-answer {
+            background: #f0fdf4;
+            border-left: 4px solid var(--success);
+            padding: 12px 16px;
+            border-radius: 0 8px 8px 0;
+            margin-left: 20px;
+        }
+
+        .dialogue-answer .label {
+            font-size: 0.75rem;
+            color: var(--success);
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .dialogue-evaluation {
+            background: #fefce8;
+            border-left: 4px solid var(--warning);
+            padding: 8px 12px;
+            border-radius: 0 6px 6px 0;
+            margin-left: 40px;
+            margin-top: 4px;
+            font-size: 0.85rem;
+        }
+
+        .dialogue-evaluation .score-badge {
+            display: inline-block;
+            padding: 2px 8px;
+            background: var(--warning);
+            color: white;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            margin-right: 8px;
+        }
+
+        /* Answer Input */
+        .answer-input-container {
+            display: flex;
+            gap: 12px;
+        }
+
+        .answer-input {
+            flex: 1;
+            padding: 12px 16px;
+            border: 2px solid var(--border);
+            border-radius: 8px;
+            font-size: 1rem;
+            resize: vertical;
+            min-height: 80px;
+        }
+
+        .answer-input:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        .submit-btn {
+            padding: 12px 24px;
+            background: var(--success);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            align-self: flex-end;
+        }
+
+        .submit-btn:hover {
+            background: #059669;
+        }
+
+        .submit-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        /* Loading State */
+        .loading {
+            text-align: center;
+            padding: 20px;
+            color: var(--text-secondary);
+        }
+
+        .loading::after {
+            content: '';
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 2px solid var(--border);
+            border-top-color: var(--primary);
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+            margin-left: 8px;
+            vertical-align: middle;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Radar Chart */
+        .radar-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 20px 0;
+        }
+
+        .radar-chart {
+            width: 300px;
+            height: 300px;
+        }
+
+        /* Report Section */
+        .report-section {
+            display: none;
+        }
+
+        .report-section.active {
+            display: block;
+        }
+
+        .overall-score {
+            text-align: center;
+            padding: 24px;
+            background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
+            border-radius: 12px;
+            margin-bottom: 20px;
+        }
+
+        .overall-score .score {
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .overall-score .level {
+            font-size: 1.2rem;
+            color: var(--primary-dark);
+            margin-top: 4px;
+        }
+
+        .dimension-scores {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .dimension-card {
+            padding: 16px;
+            background: var(--bg);
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        .dimension-card .dim-name {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            margin-bottom: 8px;
+        }
+
+        .dimension-card .dim-score {
+            font-size: 1.8rem;
+            font-weight: 700;
+        }
+
+        .dimension-card .dim-bar {
+            height: 6px;
+            background: var(--border);
+            border-radius: 3px;
+            margin-top: 8px;
+            overflow: hidden;
+        }
+
+        .dimension-card .dim-bar-fill {
+            height: 100%;
+            border-radius: 3px;
+            transition: width 0.5s ease;
+        }
+
+        .comment-section {
+            padding: 16px;
+            background: #fefce8;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+
+        .suggestions-list {
+            list-style: none;
+        }
+
+        .suggestion-item {
+            padding: 12px;
+            background: var(--bg);
+            border-radius: 8px;
+            margin-bottom: 8px;
+            border-left: 3px solid var(--primary);
+        }
+
+        .suggestion-item .suggestion-title {
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .suggestion-item .suggestion-desc {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+        }
+
+        .suggestion-item .priority {
+            display: inline-block;
+            padding: 2px 6px;
+            background: var(--warning);
+            color: white;
+            border-radius: 4px;
+            font-size: 0.7rem;
+            margin-left: 8px;
+        }
+
+        /* Actions */
+        .actions {
+            display: flex;
+            gap: 12px;
+            margin-top: 20px;
+        }
+
+        .action-btn {
+            flex: 1;
+            padding: 12px;
+            border: 2px solid var(--border);
+            border-radius: 8px;
+            background: var(--card);
+            cursor: pointer;
+            transition: all 0.2s;
+            font-weight: 600;
+        }
+
+        .action-btn:hover {
+            border-color: var(--primary);
+            background: #eff6ff;
+        }
+
+        .action-btn.primary {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        .action-btn.primary:hover {
+            background: var(--primary-dark);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .scenario-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .dimension-scores {
+                grid-template-columns: 1fr;
+            }
+
+            .answer-input-container {
+                flex-direction: column;
+            }
+
+            .submit-btn {
+                width: 100%;
+            }
+        }
+
+        /* Hidden */
+        .hidden {
+            display: none !important;
+        }
+
+        /* Mode Selector */
+        .mode-tabs {
+            display: flex;
+            gap: 4px;
+            background: var(--bg);
+            padding: 4px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+
+        .mode-tab {
+            flex: 1;
+            padding: 10px;
+            border: none;
+            background: transparent;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            color: var(--text-secondary);
+            transition: all 0.2s;
+        }
+
+        .mode-tab.active {
+            background: var(--card);
+            color: var(--primary);
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+
+        /* Strengths & Weaknesses */
+        .strengths-weaknesses {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            margin-bottom: 20px;
+        }
+
+        .sw-card {
+            padding: 16px;
+            border-radius: 8px;
+        }
+
+        .sw-card.strengths {
+            background: #f0fdf4;
+            border: 1px solid #bbf7d0;
+        }
+
+        .sw-card.weaknesses {
+            background: #fef2f2;
+            border: 1px solid #fecaca;
+        }
+
+        .sw-card h4 {
+            font-size: 0.9rem;
+            margin-bottom: 8px;
+        }
+
+        .sw-card ul {
+            font-size: 0.85rem;
+            padding-left: 16px;
+        }
+
+        .sw-card li {
+            margin-bottom: 4px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <h1>评审答辩AI陪练系统</h1>
+            <p>模拟评审环境，AI扮演评审专家，让医务人员在演练中熟悉问答节奏</p>
+        </div>
+
+        <!-- Mode Selector -->
+        <div class="mode-tabs">
+            <button class="mode-tab active" data-mode="cli">命令行模式</button>
+            <button class="mode-tab" data-mode="visual">可视化模式</button>
+        </div>
+
+        <!-- Setup Section -->
+        <div id="setupSection" class="card">
+            <div class="card-title">评审场景配置</div>
+
+            <!-- Scenario Type -->
+            <div style="margin-bottom: 16px;">
+                <label style="font-weight: 600; margin-bottom: 8px; display: block;">评审类型</label>
+                <div class="scenario-grid">
+                    <button class="scenario-btn active" data-scenario="grading_review">
+                        <div class="scenario-name">等级医院评审</div>
+                        <div class="scenario-desc">知情人访谈（PI）</div>
+                    </button>
+                    <button class="scenario-btn" data-scenario="inspection">
+                        <div class="scenario-name">飞行检查</div>
+                        <div class="scenario-desc">现场检查</div>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Role -->
+            <div style="margin-bottom: 16px;">
+                <label style="font-weight: 600; margin-bottom: 8px; display: block;">被评审角色</label>
+                <div class="role-selector">
+                    <button class="role-btn active" data-role="department_director">科主任</button>
+                    <button class="role-btn" data-role="nurse_manager">护士长</button>
+                    <button class="role-btn" data-role="medical_affairs">医务科主任</button>
+                    <button class="role-btn" data-role="lab_director">检验科主任</button>
+                </div>
+            </div>
+
+            <!-- Difficulty -->
+            <div style="margin-bottom: 20px;">
+                <label style="font-weight: 600; margin-bottom: 8px; display: block;">难度级别</label>
+                <div class="difficulty-selector">
+                    <button class="difficulty-btn active" data-difficulty="basic">
+                        <div class="diff-name">基础</div>
+                        <div class="diff-level">了解级</div>
+                    </button>
+                    <button class="difficulty-btn" data-difficulty="applied">
+                        <div class="diff-name">应用</div>
+                        <div class="diff-level">理解级</div>
+                    </button>
+                    <button class="difficulty-btn" data-difficulty="analysis">
+                        <div class="diff-name">分析</div>
+                        <div class="diff-level">分析级</div>
+                    </button>
+                </div>
+            </div>
+
+            <button class="start-btn" id="startBtn">开始陪练</button>
+        </div>
+
+        <!-- Progress Section -->
+        <div id="progressSection" class="card hidden">
+            <div class="progress-section">
+                <div class="progress-item">
+                    <div class="progress-label">当前轮次</div>
+                    <div class="progress-value" id="currentRound">0/5</div>
+                </div>
+                <div class="progress-item" style="flex: 2;">
+                    <div class="progress-label">答题进度</div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="progressFill" style="width: 0%;"></div>
+                    </div>
+                </div>
+                <div class="progress-item">
+                    <div class="progress-label">当前得分</div>
+                    <div class="progress-value" id="currentScore">-</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Dialogue Section -->
+        <div id="dialogueSection" class="card dialogue-section">
+            <div class="card-title">评审问答</div>
+
+            <div class="dialogue-container" id="dialogueContainer">
+                <div class="loading" id="dialogueLoading">AI评审专家准备中...</div>
+            </div>
+
+            <div class="answer-input-container" id="answerContainer">
+                <textarea class="answer-input" id="answerInput" placeholder="请输入您的回答..." rows="3"></textarea>
+                <button class="submit-btn" id="submitBtn">提交回答</button>
+            </div>
+        </div>
+
+        <!-- Radar Chart Section -->
+        <div id="radarSection" class="card hidden">
+            <div class="card-title">四维评分雷达图</div>
+            <div class="radar-container">
+                <svg class="radar-chart" id="radarChart" viewBox="0 0 300 300"></svg>
+            </div>
+        </div>
+
+        <!-- Report Section -->
+        <div id="reportSection" class="card report-section">
+            <div class="card-title">评估报告</div>
+
+            <div class="overall-score">
+                <div class="score" id="reportScore">0</div>
+                <div class="level" id="reportLevel">-</div>
+            </div>
+
+            <div class="dimension-scores" id="dimensionScores">
+                <!-- Filled dynamically -->
+            </div>
+
+            <div class="strengths-weaknesses">
+                <div class="sw-card strengths">
+                    <h4>亮点</h4>
+                    <ul id="strengthsList"></ul>
+                </div>
+                <div class="sw-card weaknesses">
+                    <h4>不足</h4>
+                    <ul id="weaknessesList"></ul>
+                </div>
+            </div>
+
+            <div class="comment-section" id="overallComment">
+                <!-- Filled dynamically -->
+            </div>
+
+            <div class="card-title" style="margin-top: 20px;">改进建议</div>
+            <ul class="suggestions-list" id="suggestionsList">
+                <!-- Filled dynamically -->
+            </ul>
+
+            <div class="actions">
+                <button class="action-btn" id="exportBtn">导出报告</button>
+                <button class="action-btn primary" id="restartBtn">重新练习</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // State
+        const state = {
+            mode: 'cli',
+            scenario: 'grading_review',
+            role: 'department_director',
+            difficulty: 'basic',
+            currentRound: 0,
+            maxRounds: 5,
+            totalScore: 0,
+            dialogueHistory: [],
+            evaluations: [],
+            scores: {
+                completeness: 0,
+                accuracy: 0,
+                organization: 0,
+                professionalism: 0
+            }
+        };
+
+        // Sample questions for demo
+        const sampleQuestions = {
+            grading_review: {
+                basic: [
+                    "科室有哪些医疗质量管理制度？",
+                    "危急值包括哪些项目？",
+                    "手卫生的五个时刻是什么？"
+                ],
+                applied: [
+                    "科室危急值报告制度是如何执行的？请举例说明。",
+                    "查一下手术安全核查制度是如何执行的？请演示Time-out流程。",
+                    "科室在保障患者安全方面做了哪些工作？"
+                ],
+                analysis: [
+                    "科室在DRG/DIP付费改革中做了哪些应对措施？",
+                    "科室医疗质量持续改进（CQI）工作是如何开展的？",
+                    "危急值漏报或处置不及时如何处理？"
+                ]
+            },
+            inspection: {
+                basic: [
+                    "首诊负责制是如何落实的？",
+                    "三级医师查房制度的各级医师职责是什么？",
+                    "会诊制度的时限要求是什么？"
+                ],
+                applied: [
+                    "查一下危急值报告制度的执行记录，请演示处理流程。",
+                    "手术安全核查制度是如何执行的？请演示Time-out流程。",
+                    "死亡病例讨论制度是如何执行的？请举例说明。"
+                ],
+                analysis: [
+                    "如果危急值漏报但患者未发生不良后果，如何处理？",
+                    "会诊制度执行中存在的主要问题及整改措施？",
+                    "手术部位错误发生的主要环节和改进措施？"
+                ]
+            }
+        };
+
+        // Sample evaluation results
+        const sampleEvaluations = {
+            basic: { completeness: 7, accuracy: 7.5, organization: 7, professionalism: 7.5 },
+            applied: { completeness: 6.5, accuracy: 6, organization: 6.5, professionalism: 7 },
+            analysis: { completeness: 5.5, accuracy: 5, organization: 6, professionalism: 6 }
+        };
+
+        // Dimension colors
+        const dimensionColors = {
+            completeness: '#2563eb',
+            accuracy: '#10b981',
+            organization: '#f59e0b',
+            professionalism: '#8b5cf6'
+        };
+
+        const dimensionNames = {
+            completeness: '完整性',
+            accuracy: '准确性',
+            organization: '条理性',
+            professionalism: '专业性'
+        };
+
+        // DOM Elements
+        const setupSection = document.getElementById('setupSection');
+        const progressSection = document.getElementById('progressSection');
+        const dialogueSection = document.getElementById('dialogueSection');
+        const radarSection = document.getElementById('radarSection');
+        const reportSection = document.getElementById('reportSection');
+        const dialogueContainer = document.getElementById('dialogueContainer');
+        const dialogueLoading = document.getElementById('dialogueLoading');
+        const answerInput = document.getElementById('answerInput');
+        const submitBtn = document.getElementById('submitBtn');
+        const startBtn = document.getElementById('startBtn');
+        const currentRoundEl = document.getElementById('currentRound');
+        const progressFill = document.getElementById('progressFill');
+        const currentScoreEl = document.getElementById('currentScore');
+
+        // Event Listeners
+        document.querySelectorAll('.mode-tab').forEach(tab => {
+            tab.addEventListener('click', () => {
+                document.querySelectorAll('.mode-tab').forEach(t => t.classList.remove('active'));
+                tab.classList.add('active');
+                state.mode = tab.dataset.mode;
+            });
+        });
+
+        document.querySelectorAll('.scenario-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.scenario-btn').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                state.scenario = btn.dataset.scenario;
+            });
+        });
+
+        document.querySelectorAll('.role-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.role-btn').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                state.role = btn.dataset.role;
+            });
+        });
+
+        document.querySelectorAll('.difficulty-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.difficulty-btn').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                state.difficulty = btn.dataset.difficulty;
+            });
+        });
+
+        startBtn.addEventListener('click', startPractice);
+        submitBtn.addEventListener('click', submitAnswer);
+        answerInput.addEventListener('keydown', (e) => {
+            if (e.ctrlKey && e.key === 'Enter') {
+                submitAnswer();
+            }
+        });
+
+        document.getElementById('restartBtn').addEventListener('click', restartPractice);
+        document.getElementById('exportBtn').addEventListener('click', exportReport);
+
+        // Functions
+        function startPractice() {
+            setupSection.classList.add('hidden');
+            progressSection.classList.remove('hidden');
+            dialogueSection.classList.add('active');
+            radarSection.classList.remove('hidden');
+
+            state.currentRound = 0;
+            state.totalScore = 0;
+            state.dialogueHistory = [];
+            state.evaluations = [];
+            state.scores = { completeness: 0, accuracy: 0, organization: 0, professionalism: 0 };
+
+            updateProgress();
+            nextQuestion();
+        }
+
+        function nextQuestion() {
+            state.currentRound++;
+            updateProgress();
+
+            const questions = sampleQuestions[state.scenario][state.difficulty];
+            const question = questions[Math.floor(Math.random() * questions.length)];
+
+            dialogueLoading.style.display = 'none';
+
+            const questionDiv = document.createElement('div');
+            questionDiv.className = 'dialogue-item';
+            questionDiv.innerHTML = `
+                <div class="dialogue-question">
+                    <div class="label">评审专家 · 第${state.currentRound}轮</div>
+                    <div class="question-text">${question}</div>
+                </div>
+            `;
+            dialogueContainer.appendChild(questionDiv);
+            dialogueContainer.scrollTop = dialogueContainer.scrollHeight;
+
+            answerInput.value = '';
+            answerInput.focus();
+
+            state.currentQuestion = question;
+        }
+
+        function submitAnswer() {
+            const answer = answerInput.value.trim();
+            if (!answer) {
+                alert('请输入回答内容');
+                return;
+            }
+
+            submitBtn.disabled = true;
+            answerInput.disabled = true;
+
+            // Simulate evaluation
+            setTimeout(() => {
+                const eval_ = sampleEvaluations[state.difficulty];
+                const roundScore = (eval_.completeness + eval_.accuracy + eval_.organization + eval_.professionalism) / 4;
+
+                state.totalScore += roundScore;
+                state.dialogueHistory.push({
+                    question: state.currentQuestion,
+                    answer: answer
+                });
+                state.evaluations.push(eval_);
+
+                // Update running scores
+                for (const dim in eval_) {
+                    const prevSum = state.scores[dim] * (state.currentRound - 1);
+                    state.scores[dim] = (prevSum + eval_[dim]) / state.currentRound;
+                }
+
+                // Display answer and evaluation
+                const answerDiv = document.createElement('div');
+                answerDiv.className = 'dialogue-item';
+                answerDiv.innerHTML = `
+                    <div class="dialogue-answer">
+                        <div class="label">您的回答</div>
+                        <div class="answer-text">${escapeHtml(answer)}</div>
+                    </div>
+                    <div class="dialogue-evaluation">
+                        <span class="score-badge">本轮得分: ${roundScore.toFixed(1)}</span>
+                        完整性:${eval_.completeness} | 准确性:${eval_.accuracy} | 条理性:${eval_.organization} | 专业性:${eval_.professionalism}
+                    </div>
+                `;
+                dialogueContainer.appendChild(answerDiv);
+                dialogueContainer.scrollTop = dialogueContainer.scrollHeight;
+
+                updateProgress();
+                updateRadarChart();
+
+                submitBtn.disabled = false;
+                answerInput.disabled = false;
+
+                if (state.currentRound >= state.maxRounds) {
+                    setTimeout(showReport, 500);
+                } else {
+                    nextQuestion();
+                }
+            }, 800);
+        }
+
+        function updateProgress() {
+            currentRoundEl.textContent = `${state.currentRound}/${state.maxRounds}`;
+            progressFill.style.width = `${(state.currentRound / state.maxRounds) * 100}%`;
+
+            if (state.currentRound > 0) {
+                currentScoreEl.textContent = (state.totalScore / state.currentRound).toFixed(1);
+            }
+        }
+
+        function updateRadarChart() {
+            const svg = document.getElementById('radarChart');
+            const centerX = 150;
+            const centerY = 150;
+            const radius = 100;
+
+            const dimensions = ['completeness', 'accuracy', 'organization', 'professionalism'];
+            const labels = ['完整性', '准确性', '条理性', '专业性'];
+            const n = dimensions.length;
+            const angleStep = (2 * Math.PI) / n;
+
+            let svgContent = '';
+
+            // Draw background circles
+            for (let i = 1; i <= 5; i++) {
+                const r = (radius * i) / 5;
+                let points = [];
+                for (let j = 0; j < n; j++) {
+                    const angle = j * angleStep - Math.PI / 2;
+                    const x = centerX + r * Math.cos(angle);
+                    const y = centerY + r * Math.sin(angle);
+                    points.push(`${x},${y}`);
+                }
+                svgContent += `<polygon points="${points.join(' ')}" fill="none" stroke="#e2e8f0" stroke-width="1"/>`;
+            }
+
+            // Draw axes
+            for (let i = 0; i < n; i++) {
+                const angle = i * angleStep - Math.PI / 2;
+                const x = centerX + radius * Math.cos(angle);
+                const y = centerY + radius * Math.sin(angle);
+                svgContent += `<line x1="${centerX}" y1="${centerY}" x2="${x}" y2="${y}" stroke="#e2e8f0" stroke-width="1"/>`;
+
+                // Labels
+                const labelX = centerX + (radius + 25) * Math.cos(angle);
+                const labelY = centerY + (radius + 25) * Math.sin(angle);
+                svgContent += `<text x="${labelX}" y="${labelY}" text-anchor="middle" dominant-baseline="middle" font-size="12" fill="#64748b">${labels[i]}</text>`;
+            }
+
+            // Draw data polygon
+            let dataPoints = [];
+            for (let i = 0; i < n; i++) {
+                const dim = dimensions[i];
+                const value = state.scores[dim] / 10;
+                const angle = i * angleStep - Math.PI / 2;
+                const x = centerX + radius * value * Math.cos(angle);
+                const y = centerY + radius * value * Math.sin(angle);
+                dataPoints.push(`${x},${y}`);
+            }
+            svgContent += `<polygon points="${dataPoints.join(' ')}" fill="rgba(37, 99, 235, 0.2)" stroke="#2563eb" stroke-width="2"/>`;
+
+            // Draw data points
+            for (let i = 0; i < n; i++) {
+                const dim = dimensions[i];
+                const value = state.scores[dim] / 10;
+                const angle = i * angleStep - Math.PI / 2;
+                const x = centerX + radius * value * Math.cos(angle);
+                const y = centerY + radius * value * Math.sin(angle);
+                svgContent += `<circle cx="${x}" cy="${y}" r="4" fill="#2563eb"/>`;
+            }
+
+            svg.innerHTML = svgContent;
+        }
+
+        function showReport() {
+            dialogueSection.classList.remove('active');
+            radarSection.classList.remove('hidden');
+            reportSection.classList.add('active');
+
+            const avgScore = state.totalScore / state.maxRounds;
+            let level = '一般';
+            if (avgScore >= 9) level = '优秀';
+            else if (avgScore >= 7) level = '良好';
+            else if (avgScore >= 5) level = '一般';
+            else if (avgScore >= 3) level = '较差';
+            else level = '很差';
+
+            document.getElementById('reportScore').textContent = avgScore.toFixed(1);
+            document.getElementById('reportLevel').textContent = level;
+
+            // Dimension scores
+            const dimScoresEl = document.getElementById('dimensionScores');
+            dimScoresEl.innerHTML = '';
+            for (const dim in state.scores) {
+                const score = state.scores[dim];
+                const color = dimensionColors[dim];
+                const name = dimensionNames[dim];
+                dimScoresEl.innerHTML += `
+                    <div class="dimension-card">
+                        <div class="dim-name">${name}</div>
+                        <div class="dim-score" style="color: ${color}">${score.toFixed(1)}</div>
+                        <div class="dim-bar">
+                            <div class="dim-bar-fill" style="width: ${score * 10}%; background: ${color}"></div>
+                        </div>
+                    </div>
+                `;
+            }
+
+            // Strengths and weaknesses
+            const strengths = [];
+            const weaknesses = [];
+
+            if (state.scores.completeness >= 7) strengths.push('回答要点覆盖完整');
+            else weaknesses.push('回答要点有遗漏');
+
+            if (state.scores.accuracy >= 7) strengths.push('内容准确无误');
+            else weaknesses.push('部分内容表述不够准确');
+
+            if (state.scores.organization >= 7) strengths.push('条理清晰，逻辑性强');
+            else weaknesses.push('条理性有待提高');
+
+            if (state.scores.professionalism >= 7) strengths.push('专业术语使用得当');
+            else weaknesses.push('专业表达需加强');
+
+            document.getElementById('strengthsList').innerHTML = strengths.map(s => `<li>${s}</li>`).join('');
+            document.getElementById('weaknessesList').innerHTML = weaknesses.map(w => `<li>${w}</li>`).join('');
+
+            // Overall comment
+            let comment = '';
+            if (avgScore >= 9) comment = '整体表现优秀，展现了扎实的专业知识和良好的应变能力。';
+            else if (avgScore >= 7) comment = '整体表现良好，基本满足评审要求。';
+            else if (avgScore >= 5) comment = '整体表现一般，需要针对薄弱环节加强练习。';
+            else comment = '整体表现未能达到评审要求，建议系统复习后再练习。';
+            document.getElementById('overallComment').textContent = comment;
+
+            // Suggestions
+            const suggestions = [
+                { title: '加强制度学习', desc: '系统复习本科室相关管理制度和流程', priority: 1 },
+                { title: '注重举例说明', desc: '回答时多结合本科室实际情况举例', priority: 2 },
+                { title: '提升条理性', desc: '采用"1、2、3"等序号分点回答', priority: 2 },
+                { title: '控制回答节奏', desc: '不要急于回答，先思考后作答', priority: 1 }
+            ];
+
+            const suggestionsEl = document.getElementById('suggestionsList');
+            suggestionsEl.innerHTML = '';
+            suggestions.forEach(s => {
+                suggestionsEl.innerHTML += `
+                    <li class="suggestion-item">
+                        <div class="suggestion-title">
+                            ${s.title}
+                            <span class="priority">${'⭐'.repeat(s.priority)}</span>
+                        </div>
+                        <div class="suggestion-desc">${s.desc}</div>
+                    </li>
+                `;
+            });
+
+            updateRadarChart();
+        }
+
+        function restartPractice() {
+            reportSection.classList.remove('active');
+            radarSection.classList.remove('hidden');
+            setupSection.classList.remove('hidden');
+            progressSection.classList.add('hidden');
+            dialogueSection.classList.remove('active');
+            dialogueContainer.innerHTML = '<div class="loading" id="dialogueLoading">AI评审专家准备中...</div>';
+        }
+
+        function exportReport() {
+            const report = {
+                scenario: state.scenario,
+                role: state.role,
+                difficulty: state.difficulty,
+                totalRounds: state.maxRounds,
+                overallScore: (state.totalScore / state.maxRounds).toFixed(1),
+                dimensionScores: state.scores,
+                dialogueHistory: state.dialogueHistory,
+                generatedAt: new Date().toISOString()
+            };
+
+            const blob = new Blob([JSON.stringify(report, null, 2)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `review-report-${Date.now()}.json`;
+            a.click();
+            URL.revokeObjectURL(url);
+        }
+
+        function escapeHtml(text) {
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+
+        // Initialize radar chart
+        updateRadarChart();
+    </script>
+</body>
+</html>

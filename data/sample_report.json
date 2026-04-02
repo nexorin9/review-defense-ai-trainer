@@ -1,0 +1,211 @@
+{
+  "description": "示例评估报告 - 展示完整的评审陪练评估报告格式",
+  "version": "1.0",
+  "report_samples": [
+    {
+      "report_id": "report_sample_001",
+      "session_info": {
+        "session_id": "session_20240315_001",
+        "date": "2024-03-15",
+        "duration_minutes": 15,
+        "scenario_type": "等级评审",
+        "role": "科主任",
+        "difficulty": "应用",
+        "total_rounds": 3,
+        "questions_answered": 3,
+        "followups_generated": 2
+      },
+      "overall_evaluation": {
+        "total_score": 7.5,
+        "grade": "良好",
+        "completeness": {
+          "score": 8.3,
+          "description": "回答内容较为完整，能涵盖问题的主要方面",
+          "details": [
+            "第1轮：基本覆盖主要管理制度，但细节需加强",
+            "第2轮：危急值项目和流程描述完整",
+            "第3轮：问题分析深入，改进措施具体"
+          ]
+        },
+        "accuracy": {
+          "score": 8.0,
+          "description": "回答内容较为准确，专业术语使用得当",
+          "details": [
+            "第1轮：有个别数据描述不够准确（危急值处置时间）",
+            "第2轮：危急值项目和处置流程描述准确",
+            "第3轮：数据准确，问题分析客观"
+          ]
+        },
+        "organization": {
+          "score": 8.3,
+          "description": "回答条理清晰，逻辑性强",
+          "details": [
+            "能够使用分类、分点的方式回答问题",
+            "各轮回答均有较好的逻辑结构"
+          ]
+        },
+        "professionalism": {
+          "score": 8.0,
+          "description": "展现良好的专业素养和管理视角",
+          "details": [
+            "熟悉医院管理和评审要求",
+            "能够结合实际举例说明",
+            "体现持续改进的管理思维"
+          ]
+        }
+      },
+      "radar_scores": {
+        "completeness": 8.3,
+        "accuracy": 8.0,
+        "organization": 8.3,
+        "professionalism": 8.0
+      },
+      "strengths": [
+        "对科室管理制度体系掌握较为全面",
+        "能够结合本科室实际情况举例说明",
+        "体现PDCA持续改进的管理思维",
+        "回答问题有数据支撑"
+      ],
+      "areas_for_improvement": [
+        "部分制度细节（如具体指标数值）需进一步熟悉",
+        "危急值处置时间等关键数据需准确记忆",
+        "可加强对最新评审标准的研读"
+      ],
+      "improvement_suggestions": [
+        {
+          "priority": "高",
+          "suggestion": "复习危急值报告制度的具体指标数值，确保准确无误",
+          "action": "对照《危急值报告制度》文件，背诵关键数值"
+        },
+        {
+          "priority": "中",
+          "suggestion": "加强质量管理工具（如PDCA、RCA）的规范表述",
+          "action": "学习质量管理工具的标准定义和适用场景"
+        },
+        {
+          "priority": "低",
+          "suggestion": "丰富管理视角，尝试从院级层面思考问题",
+          "action": "了解医院整体质量管理工作，与医务科、护理部沟通协作"
+        }
+      ],
+      "practice_recommendations": {
+        "next_difficulty": "分析",
+        "recommended_questions": [
+          "DRG/DIP付费改革应对措施",
+          "医疗质量持续改进项目经验",
+          "科室成本核算与运营管理"
+        ],
+        "practice_frequency": "建议每周练习1-2次，重点突破分析类问题"
+      }
+    },
+    {
+      "report_id": "report_sample_002",
+      "session_info": {
+        "session_id": "session_20240316_002",
+        "date": "2024-03-16",
+        "duration_minutes": 12,
+        "scenario_type": "飞检",
+        "role": "护士长",
+        "difficulty": "应用",
+        "total_rounds": 3,
+        "questions_answered": 3,
+        "followups_generated": 2
+      },
+      "overall_evaluation": {
+        "total_score": 6.8,
+        "grade": "合格",
+        "completeness": {
+          "score": 6.7,
+          "description": "回答内容基本完整，但细节不够充分",
+          "details": [
+            "第1轮：主要框架正确但内容有遗漏",
+            "第2轮：补充了二三级护理内容",
+            "第3轮：Braden量表评分标准准确"
+          ]
+        },
+        "accuracy": {
+          "score": 7.3,
+          "description": "回答内容基本准确，无明显错误",
+          "details": [
+            "护理分级基本概念正确",
+            "压疮预防措施描述准确",
+            "Braden量表评分标准正确"
+          ]
+        },
+        "organization": {
+          "score": 6.7,
+          "description": "回答条理有待提高，部分轮次逻辑不够清晰",
+          "details": [
+            "第1轮回答较为笼统",
+            "第2-3轮有明显进步"
+          ]
+        },
+        "professionalism": {
+          "score": 7.3,
+          "description": "专业术语使用得当，展现护士长应有的专业素养"
+        }
+      },
+      "radar_scores": {
+        "completeness": 6.7,
+        "accuracy": 7.3,
+        "organization": 6.7,
+        "professionalism": 7.3
+      },
+      "strengths": [
+        "护理分级基本概念掌握正确",
+        "压疮预防措施描述准确",
+        "熟悉Braden量表评估工具"
+      ],
+      "areas_for_improvement": [
+        "回答内容不够全面系统",
+        "部分细节（如翻身频率与评分对应关系）掌握不够精确",
+        "条理性有待提高"
+      ],
+      "improvement_suggestions": [
+        {
+          "priority": "高",
+          "suggestion": "系统梳理护理分级标准，区分各等级适用对象和护理要求",
+          "action": "制作护理分级速查表，对照学习"
+        },
+        {
+          "priority": "高",
+          "suggestion": "加强Braden量表各评分档位对应护理措施的记忆",
+          "action": "将Braden评分与翻身频次、护理措施对应记忆"
+        },
+        {
+          "priority": "中",
+          "suggestion": "练习分类回答的技巧，提升条理性",
+          "action": "每回答一个问题，先想好1-2-3的框架再开口"
+        }
+      ],
+      "practice_recommendations": {
+        "next_difficulty": "应用",
+        "recommended_questions": [
+          "护理交班制度（SBAR模式）",
+          "护理质量敏感指标",
+          "护理不良事件上报流程"
+        ],
+        "practice_frequency": "建议每周练习2-3次，巩固基础概念"
+      }
+    }
+  ],
+  "report_template": {
+    "section_order": [
+      "session_info",
+      "overall_evaluation",
+      "radar_scores",
+      "strengths",
+      "areas_for_improvement",
+      "improvement_suggestions",
+      "practice_recommendations"
+    ],
+    "score_grade_mapping": {
+      "9-10": "优秀",
+      "8-9": "良好",
+      "7-8": "中等",
+      "6-7": "合格",
+      "<6": "需加强"
+    },
+    "priority_levels": ["高", "中", "低"]
+  }
+}
